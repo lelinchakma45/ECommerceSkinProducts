@@ -12,9 +12,15 @@ export default function ProductsPage() {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <ProductsHero />
-        <ProductsGrid />
-        <TestimonialsSection />
+        <div data-aos="fade-up">
+          <ProductsHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <ProductsGrid />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <TestimonialsSection />
+        </div>
       </main>
     </PageBackground>
   );

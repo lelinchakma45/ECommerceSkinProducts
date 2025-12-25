@@ -3,25 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
-
-interface Product {
-  id: number;
-  name: string;
-  price: string;
-  image: string;
-}
+import { featuredProducts } from '@/lib/data';
+import { useCart } from '@/context/CartContext';
 
 const ProductsSection = () => {
-  const products: Product[] = [
-    { id: 1, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/0d158cdebfb9dd7fda8d93e12a3b94a636feeb7f.png' },
-    { id: 2, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/16e4e7ae0266dc471520e48cf3341ce86dd1f5b8.png' },
-    { id: 3, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/289a540ae55b44b51ef20f9695e5f2cc5dc6f8eb.png' },
-    { id: 4, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/2c806abb8f6a7a995e55e3e8c19e7e8e97f2cfb2.png' },
-    { id: 5, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/31b7c0b0e2dc1022d6b7299d943393b602942544.png' },
-    { id: 6, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/41b0221a5aad63a3ea7dd50e3c5fca7b887cea44.png' },
-    { id: 7, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/9d07983828fd2749dec9728acd666a9f233ae1a5.png' },
-    { id: 8, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/a45724539230cb945dbe41bcfeaaa91986352ad8.png' },
-  ];
+  const { openCart } = useCart();
 
   return (
     <section className="py-16 relative overflow-hidden">
@@ -79,7 +65,7 @@ const ProductsSection = () => {
           <p className="text-gray-600 max-w-2xl mx-auto">"Shop our bestsellers: oils, shampoos, and lotions loved for glowing skin and healthy hair!"</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {products.map((product) => (
+          {featuredProducts.map((product) => (
             <Link
               key={product.id}
               href={`/products/${product.id}`}
@@ -117,7 +103,10 @@ const ProductsSection = () => {
                   ))}
                 </div>
                 <button
-                  onClick={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openCart();
+                  }}
                   className="w-10 h-10 rounded-lg border border-gray-800 flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   <Icon

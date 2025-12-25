@@ -3,28 +3,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
-
-interface Product {
-  id: number;
-  name: string;
-  price: string;
-  image: string;
-}
+import { relatedProducts } from '@/lib/data';
+import { useCart } from '@/context/CartContext';
 
 const RelatedProducts = () => {
-  const products: Product[] = [
-    { id: 1, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/0d158cdebfb9dd7fda8d93e12a3b94a636feeb7f.png' },
-    { id: 2, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/16e4e7ae0266dc471520e48cf3341ce86dd1f5b8.png' },
-    { id: 3, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/289a540ae55b44b51ef20f9695e5f2cc5dc6f8eb.png' },
-    { id: 4, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/2c806abb8f6a7a995e55e3e8c19e7e8e97f2cfb2.png' },
-    { id: 5, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/31b7c0b0e2dc1022d6b7299d943393b602942544.png' },
-  ];
+  const { openCart } = useCart();
 
   return (
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center mb-4">
+        <div className="text-center mb-4" data-aos="fade-up">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
             Related products
           </h2>
@@ -35,12 +24,12 @@ const RelatedProducts = () => {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-12">
-          {products.map((product) => (
-            <Link
-              key={product.id}
-              href={`/products/${product.id}`}
-              className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 p-6 group relative overflow-hidden block cursor-pointer"
-            >
+          {relatedProducts.map((product, index) => (
+            <div key={product.id} data-aos="fade-up" data-aos-delay={index * 50}>
+              <Link
+                href={`/products/${product.id}`}
+                className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 p-6 group relative overflow-hidden block cursor-pointer"
+              >
               <div className='relative group-hover:blur-sm'>
                 <div className="mb-4">
                   <h3 className="text-sm font-medium text-gray-900 mb-1">{product.name}</h3>
@@ -73,7 +62,10 @@ const RelatedProducts = () => {
                   ))}
                 </div>
                 <button
-                  onClick={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openCart();
+                  }}
                   className="w-10 h-10 rounded-lg border border-gray-800 flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   <Icon
@@ -97,7 +89,8 @@ const RelatedProducts = () => {
                   />
                 </button>
               </div>
-            </Link>
+              </Link>
+            </div>
           ))}
         </div>
       </div>

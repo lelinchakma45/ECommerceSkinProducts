@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
+import AOSInit from "@/components/AOSInit";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -27,6 +28,7 @@ export default function RootLayout({
         className={`${instrumentSans.variable} antialiased font-sans`}
         style={{ fontFamily: 'var(--font-instrument-sans)' }}
       >
+        <AOSInit />
         <Providers>
           <Header />
           {children}

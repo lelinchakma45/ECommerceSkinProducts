@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useCart } from '@/context/CartContext';
 
 const ProductDetailHero = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [activeTab, setActiveTab] = useState('description');
   const [quantity, setQuantity] = useState(1);
+  const { openCart } = useCart();
 
   const productImages = [
     { id: 0, url: '/products/afad24938f31f68f020d942a62f62b1a49a8f035.png', alt: 'Product view 1' },
@@ -23,6 +25,10 @@ const ProductDetailHero = () => {
     { id: 'faq', label: 'FAQ' },
   ];
 
+  const handleAddToCart = () => {
+    openCart();
+  };
+
   return (
     <section className="py-12 bg-gradient-to-b from-[#f9f8f5] to-transparent">
       <div className="max-w-7xl mx-auto px-6">
@@ -30,7 +36,7 @@ const ProductDetailHero = () => {
           {/* Left - Product Images */}
           <div className="space-y-4">
             {/* Main Image */}
-            <div className="relative h-[400px] bg-gray-50 rounded-2xl shadow-md overflow-hidden flex items-center justify-center">
+            <div className="relative h-[400px] bg-gray-50 rounded-2xl shadow-md overflow-hidden flex items-center justify-center" data-aos="fade-up">
               <Image
                 src={productImages[selectedImage].url}
                 alt={productImages[selectedImage].alt}
@@ -40,7 +46,7 @@ const ProductDetailHero = () => {
             </div>
 
             {/* Thumbnail Images - 2x2 Grid */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4" data-aos="fade-up" data-aos-delay="100">
               {productImages.slice(0, 4).map((image, index) => (
                 <button
                   key={image.id}
@@ -63,7 +69,7 @@ const ProductDetailHero = () => {
           </div>
 
           {/* Right - Product Info */}
-          <div className="space-y-4">
+          <div className="space-y-4" data-aos="fade-up" data-aos-delay="100">
             {/* Rating */}
             <div className="flex items-center gap-2">
               <div className="flex gap-1">
@@ -118,7 +124,10 @@ const ProductDetailHero = () => {
             </div>
 
             {/* Add to Cart Button */}
-            <button className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-md font-semibold transition-colors">
+            <button
+              onClick={handleAddToCart}
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-md font-semibold transition-colors"
+            >
               Add To Cart
             </button>
 

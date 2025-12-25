@@ -17,8 +17,12 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <ProductDetailHero />
-        <RelatedProducts />
+        <div data-aos="fade-up">
+          <ProductDetailHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <RelatedProducts />
+        </div>
       </main>
     </PageBackground>
   );

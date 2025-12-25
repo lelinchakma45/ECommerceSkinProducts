@@ -11,8 +11,12 @@ export default function ContactPage() {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <ContactHero />
-        <ContactForm />
+        <div data-aos="fade-up">
+          <ContactHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <ContactForm />
+        </div>
       </main>
     </PageBackground>
   );

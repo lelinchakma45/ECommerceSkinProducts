@@ -11,13 +11,27 @@ export default function Home() {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <HeroSection />
-        <FeaturesSection />
-        <ProductsSection />
-        <CollaborationSection />
-        <TestimonialsSection />
-        <UpcomingProducts />
-        <OurBlog />
+        <div data-aos="fade-up">
+          <HeroSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <FeaturesSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <ProductsSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <CollaborationSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <TestimonialsSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <UpcomingProducts />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <OurBlog />
+        </div>
       </main>
     </PageBackground>
   );

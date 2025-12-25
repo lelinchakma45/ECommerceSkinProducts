@@ -18,9 +18,15 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <BlogDetailHero />
-        <BlogContent />
-        <TestimonialsSection />
+        <div data-aos="fade-up">
+          <BlogDetailHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <BlogContent />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <TestimonialsSection />
+        </div>
       </main>
     </PageBackground>
   );

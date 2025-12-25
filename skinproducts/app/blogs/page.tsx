@@ -11,8 +11,12 @@ export default function BlogsPage() {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <BlogsHero />
-        <BlogsGrid />
+        <div data-aos="fade-up">
+          <BlogsHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <BlogsGrid />
+        </div>
       </main>
     </PageBackground>
   );

@@ -117,7 +117,7 @@ const BlogsGrid = () => {
   return (
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 mb-12" data-aos="fade-up">
           {categories.map((category) => (
             <button
               key={category.id}
@@ -134,56 +134,58 @@ const BlogsGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filteredPosts.map((post) => (
-            <Link href={`/blogs/${post.id}`} key={post.id}>
-              <div className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100">
-                <div className="relative h-56 bg-gray-50 overflow-hidden">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-gray-500">
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>{post.readTime}</span>
-                    <span>•</span>
-                    <span className="capitalize text-orange-500">{post.category}</span>
+          {filteredPosts.map((post, index) => (
+            <div key={post.id} data-aos="fade-up" data-aos-delay={index * 50}>
+              <Link href={`/blogs/${post.id}`}>
+                <div className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100">
+                  <div className="relative h-56 bg-gray-50 overflow-hidden">
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 group-hover:text-orange-500 transition-colors line-clamp-1">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                  <div className="pt-2">
-                    <span className="text-orange-500 text-sm font-medium inline-flex items-center gap-2 group-hover:gap-3 transition-all">
-                      Read more
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </span>
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-center gap-3 text-xs text-gray-500">
+                      <span>{post.date}</span>
+                      <span>•</span>
+                      <span>{post.readTime}</span>
+                      <span>•</span>
+                      <span className="capitalize text-orange-500">{post.category}</span>
+                    </div>
+                    <h3 className="text-xl font-semibold text-gray-900 group-hover:text-orange-500 transition-colors line-clamp-1">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                    <div className="pt-2">
+                      <span className="text-orange-500 text-sm font-medium inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Read more
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </div>
           ))}
         </div>
         {filteredPosts.length === 0 && (
-          <div className="text-center py-12">
+          <div className="text-center py-12" data-aos="fade-up">
             <p className="text-gray-500 text-lg">No blog posts found in this category.</p>
           </div>
         )}

@@ -2,25 +2,9 @@
 
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
+import { contactDetails } from '@/lib/data';
 
 const ContactForm = () => {
-  const contactDetails = [
-    {
-      icon: 'hugeicons:call',
-      title: 'Phone Number',
-      details: ['(229) 555-0109', '(229) 555-0109'],
-    },
-    {
-      icon: 'hugeicons:location-01',
-      title: 'Address',
-      details: ['2118 Thornridge Cir. Syracuse,', 'Connecticut'],
-    },
-    {
-      icon: 'hugeicons:mail-01',
-      title: 'Email',
-      details: ['admin@gmail.com', 'contact@gmail.com'],
-    },
-  ];
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -45,7 +29,7 @@ const ContactForm = () => {
     <section className="py-8 md:py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="grid lg:grid-cols-2 gap-4 md:gap-6 lg:gap-8 bg-white p-4 md:p-6 lg:p-8 shadow-lg rounded-xl md:rounded-2xl">
-          <div className="relative h-[300px] md:h-[400px] lg:h-[500px] bg-gray-100 rounded-lg md:rounded-xl overflow-hidden shadow-md">
+          <div className="relative h-[300px] md:h-[400px] lg:h-[500px] bg-gray-100 rounded-lg md:rounded-xl overflow-hidden shadow-md" data-aos="fade-right">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412648718453!2d-73.98784368459395!3d40.74844097932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sbd!4v1635234567890!5m2!1sen!2sbd"
               width="100%"
@@ -57,7 +41,7 @@ const ContactForm = () => {
             ></iframe>
           </div>
 
-          <div className="">
+          <div className="" data-aos="fade-left">
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
                 <label htmlFor="fullName" className="block text-sm font-medium text-gray-900 mb-2">
@@ -133,19 +117,7 @@ const ContactForm = () => {
                 className="bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-md font-medium transition-colors inline-flex items-center gap-2"
               >
                 Submit
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
+                <Icon icon="hugeicons:arrow-right-02" className="w-5 h-5" />
               </button>
             </form>
           </div>
@@ -153,9 +125,11 @@ const ContactForm = () => {
             {contactDetails.map((item, index) => (
               <div
                 key={index}
-                className="rounded-xl md:rounded-2xl p-6 md:p-8 border border-gray-200 transition-shadow duration-300 text-center"
+                className="rounded-xl md:rounded-2xl p-6 md:p-8 border border-gray-200 transition-shadow duration-300"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
               >
-                <div className="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-full flex items-center justify-center text-white mb-3 md:mb-4 mx-auto">
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-full flex items-center justify-center text-white mb-3 md:mb-4">
                   <Icon icon={item.icon} className="w-5 h-5 md:w-7 md:h-7" />
                 </div>
                 <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-2 md:mb-3">

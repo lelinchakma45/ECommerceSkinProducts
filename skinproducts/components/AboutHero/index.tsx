@@ -8,11 +8,11 @@ const AboutHero = () => {
           <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4">
             About us
           </h1>
-          <p className="text-gray-600 mx-auto">
+          <p className="text-gray-600 mx-auto" >
             Try our must-haves: moisturizing oils, refreshing shampoos, and relaxing lotions for bright skin and resilient, healthy hair.
           </p>
         </div>
-        <div className="relative h-[300px] md:h-[400px] rounded-lg overflow-hidden shadow-lg">
+        <div className="relative h-[300px] md:h-[400px] rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
           <Image
             src="/abouts/c0f3e96918733b1a7ec6be4f58a00aba6914a7c8.png"
             alt="About us - Team"

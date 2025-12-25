@@ -15,12 +15,24 @@ export default function AboutPage() {
   return (
     <PageBackground>
       <main className="min-h-screen">
-        <AboutHero />
-        <HowItWork />
-        <AboutUsSection />
-        <WhoAreWe />
-        <CollaborationSection />
-        <TestimonialsSection />
+        <div data-aos="fade-up">
+          <AboutHero />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <HowItWork />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <AboutUsSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <WhoAreWe />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <CollaborationSection />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <TestimonialsSection />
+        </div>
       </main>
     </PageBackground>
   );

@@ -3,22 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
-
-interface Product {
-  id: number;
-  name: string;
-  price: string;
-  image: string;
-}
+import { upcomingProducts } from '@/lib/data';
+import { useCart } from '@/context/CartContext';
 
 const UpcomingProducts = () => {
-  const products: Product[] = [
-    { id: 1, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/afad24938f31f68f020d942a62f62b1a49a8f035.png' },
-    { id: 2, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/bcb9bfc0925c05eec252a7be2f363f4fb585d506.png' },
-    { id: 3, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/bcf33adbbae0769aa26ebcdb121718032f376ceb.png' },
-    { id: 4, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/e3576d18dc2515ba3dc4069b0b0ba3b36f55b022.png' },
-    { id: 5, name: 'Night cosmetic gel', price: 'BDT 250', image: '/products/2c806abb8f6a7a995e55e3e8c19e7e8e97f2cfb2.png' },
-  ];
+  const { openCart } = useCart();
 
   return (
     <section className="py-16">
@@ -35,7 +24,7 @@ const UpcomingProducts = () => {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-12">
-          {products.map((product) => (
+          {upcomingProducts.map((product) => (
             <Link
               key={product.id}
               href={`/products/${product.id}`}
@@ -73,7 +62,10 @@ const UpcomingProducts = () => {
                   ))}
                 </div>
                 <button
-                  onClick={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openCart();
+                  }}
                   className="w-10 h-10 rounded-lg border border-gray-800 flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   <Icon

@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
+import { navItems } from '@/lib/data';
 
 const Header = () => {
   const pathname = usePathname();
@@ -27,13 +28,6 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'About us', href: '/about' },
-    { label: 'Products', href: '/products' },
-    { label: 'Blogs', href: '/blogs' },
-    { label: 'Contact us', href: '/contact' },
-  ];
 
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${

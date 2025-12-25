@@ -1,0 +1,27 @@
+import PageBackground from '@/components/PageBackground';
+import AboutHero from '@/components/AboutHero';
+import HowItWork from '@/components/HowItWork';
+import AboutUsSection from '@/components/AboutUsSection';
+import WhoAreWe from '@/components/WhoAreWe';
+import CollaborationSection from '@/components/CollaborationSection';
+import TestimonialsSection from '@/components/TestimonialsSection';
+
+export const metadata = {
+  title: 'About Us - E-Shoping',
+  description: 'Learn more about E-Shoping and our mission to provide luxury care for hair and skin',
+};
+  
+export default function AboutPage() {
+  return (
+    <PageBackground>
+      <main className="min-h-screen">
+        <AboutHero />
+        <HowItWork />
+        <AboutUsSection />
+        <WhoAreWe />
+        <CollaborationSection />
+        <TestimonialsSection />
+      </main>
+    </PageBackground>
+  );
+}
